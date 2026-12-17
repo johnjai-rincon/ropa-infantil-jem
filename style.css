@@ -236,3 +236,10 @@ footer{background:linear-gradient(var(--rosa),var(--rosa))}
 .pago input{width:22px;height:22px;accent-color:var(--acento);flex:none}
 .pago label:has(input:checked){border-color:var(--acento);background:#fbeaf2}
 .aviso-pago{margin-top:10px;font-size:.9rem;font-weight:700;background:var(--amarillo);border-radius:12px;padding:8px 12px}
+
+.politicas{margin:26px 0;padding:18px;background:#fff;border-radius:24px}
+.pol{margin-top:14px}
+.pol h3{font-size:1.1rem;font-weight:700}
+.pol p{margin-top:4px;max-width:70ch}
+footer a{color:var(--acento)}
+@media print{.politicas{break-inside:avoid}}

@@ -14,6 +14,7 @@ UPDATED = "2026-12-17"
 UPDATED_TXT = "17 de diciembre de 2026"
 TEL = "573138558113"
 TEL_VIS = "313 855 8113"
+EMAIL = "andreamarcelars@gmail.com"
 DIMS = json.loads((ROOT / "tools" / "dims.json").read_text())
 
 TALLAS_2_8 = ["2", "3", "4", "5", "6", "7", "8"]
@@ -96,6 +97,14 @@ FAQ = [
      "El cliente asume el costo de la entrega, que depende de si estás en Bogotá o en Soacha. Te lo confirmamos por WhatsApp."),
     ("¿Cómo hago un pedido?",
      "Elige la prenda, la talla y el color si aplica, y pulsa «Agregar». Abre tu pedido, escribe tu nombre, barrio y ciudad, y envía el mensaje por WhatsApp al " + TEL_VIS + ". Te confirmamos por ese mismo chat."),
+    ("¿Cuánto tarda la entrega?",
+     "Entre 1 y 5 días, según la disponibilidad de talla y color. Te confirmamos el tiempo por WhatsApp."),
+    ("¿Puedo cambiar una prenda por talla o color?",
+     "Sí. Puedes pedir el cambio por talla o color dentro de los 5 días hábiles siguientes a la entrega, sujeto a disponibilidad. Escríbenos por WhatsApp al " + TEL_VIS + " o a " + EMAIL + "."),
+    ("¿Puedo retractarme de mi compra?",
+     "Sí. Según el Estatuto del Consumidor (Ley 1480 de 2011, artículo 47), en compras a distancia puedes retractarte dentro de los 5 días hábiles siguientes a la entrega, con las excepciones que establece la ley. Te devolvemos el dinero en un plazo máximo de 30 días calendario desde que ejerces el derecho."),
+    ("¿Las prendas tienen garantía?",
+     "Sí. Aplica la garantía legal de la Ley 1480 de 2011 por defectos de la prenda. Escríbenos con tu número de pedido y una foto del problema."),
 ]
 
 INTRO = ("JEM Moda Infantil vende ropa infantil para niñas y niños, desde bebés de 0 meses hasta los 8 años: "
@@ -146,14 +155,32 @@ secs = "".join(section(c) for c in CATS)
 rows = "".join(
     f'<tr><th scope="row">{esc(c["nombre"])}</th><td>{money(c["precio"])}</td><td>{c["tallas_txt"]} {c["unidad"]}</td></tr>'
     for c in CATS)
+POLITICAS = [
+    ("Entregas", [
+        "Hacemos envíos a Bogotá y Soacha. El tiempo de entrega es de 1 a 5 días, según la disponibilidad de talla y color; te lo confirmamos por WhatsApp.",
+        "Los precios publicados son para pago por transferencia. Con pago contra entrega el valor final varía según el cobro de entrega y las políticas de la empresa de envíos. El costo de la entrega lo asume el cliente según su zona (Bogotá o Soacha)."]),
+    ("Cambios por talla o color", [
+        "Aceptamos cambios por talla o color dentro de los 5 días hábiles siguientes a la entrega, sujeto a disponibilidad de la talla o el color solicitado.",
+        "Para solicitarlo, escríbenos por WhatsApp al " + TEL_VIS + " o a " + EMAIL + " con tu número de pedido."]),
+    ("Derecho de retracto y reembolso", [
+        "Conforme al artículo 47 de la Ley 1480 de 2011 (Estatuto del Consumidor), en compras a distancia puedes retractarte dentro de los 5 días hábiles siguientes a la entrega, con las excepciones que establece la ley. Debes devolver la prenda por los mismos medios y en las mismas condiciones en que la recibiste, y los costos de transporte de la devolución los asume el cliente.",
+        "Si ejerces el retracto, te devolvemos el dinero en un plazo máximo de 30 días calendario contados desde el momento en que lo ejerces."]),
+    ("Garantía", [
+        "Las prendas tienen la garantía legal que establece la Ley 1480 de 2011 por defectos. Para reclamarla, escríbenos con tu número de pedido y una foto del problema."]),
+    ("Tratamiento de datos personales", [
+        "El responsable del tratamiento es JEM Moda Infantil (contacto: " + EMAIL + " · WhatsApp " + TEL_VIS + ").",
+        "Al hacer un pedido te pedimos tu nombre, barrio y ciudad, que viajan en el mensaje de WhatsApp. Los usamos solo para gestionar tu pedido y la entrega. Tu navegador guarda el carrito y esos datos en tu propio dispositivo para que no tengas que escribirlos de nuevo; no los enviamos a ningún servidor.",
+        "Al enviar tu pedido autorizas este uso. Puedes conocer, actualizar, rectificar o pedir la supresión de tus datos escribiendo a " + EMAIL + ". Conforme a la Ley 1581 de 2012."]),
+]
+pol_html = "".join(f'<div class="pol"><h3>{esc(t)}</h3>' + "".join(f"<p>{esc(x)}</p>" for x in ps) + "</div>" for t, ps in POLITICAS)
 faq_html = "".join(f'<div class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in FAQ)
 
 ld = [
     {"@type": "OnlineStore", "@id": SITE + "/#tienda", "name": "JEM Moda Infantil", "url": SITE + "/",
-     "description": DESC, "telephone": "+" + TEL, "image": SITE + "/fotos/jem-moda-infantil-og.jpg",
+     "description": DESC, "telephone": "+" + TEL, "email": EMAIL, "image": SITE + "/fotos/jem-moda-infantil-og.jpg",
      "currenciesAccepted": "COP", "paymentAccepted": "Transferencia bancaria, Pago contra entrega",
      "areaServed": [{"@type": "City", "name": "Bogotá"}, {"@type": "City", "name": "Soacha"}],
-     "contactPoint": {"@type": "ContactPoint", "telephone": "+" + TEL, "contactType": "customer service",
+     "contactPoint": {"@type": "ContactPoint", "telephone": "+" + TEL, "email": EMAIL, "contactType": "customer service",
                       "availableLanguage": "es"}},
     {"@type": "WebSite", "@id": SITE + "/#web", "url": SITE + "/", "name": "JEM Moda Infantil",
      "inLanguage": "es-CO", "publisher": {"@id": SITE + "/#tienda"}},
@@ -214,6 +241,7 @@ page = f'''<!DOCTYPE html>
     <li>🚚 Envíos a Bogotá y Soacha</li>
     <li>💳 Transferencia o contra entrega</li>
     <li>📏 Tallas 0 meses a 8 años</li>
+    <li>⏱️ Entrega en 1 a 5 días</li>
   </ul>
   <button type="button" class="btn-pdf" id="btnPdf">📄 Descargar catálogo en PDF</button>
   <p class="solo-print">Pedidos por WhatsApp: {TEL_VIS}</p>
@@ -250,11 +278,17 @@ page = f'''<!DOCTYPE html>
     <h2 id="h-faq">Preguntas frecuentes</h2>
     {faq_html}
   </section>
+
+  <section class="politicas" id="politicas" aria-labelledby="h-pol">
+    <h2 id="h-pol">Políticas</h2>
+    {pol_html}
+  </section>
 </main>
 
 <footer>
   <h2>¿Dudas sobre tu pedido?</h2>
-  <p>Escríbenos por WhatsApp al <a href="https://wa.me/{TEL}">{TEL_VIS}</a>.</p>
+  <p>Escríbenos por WhatsApp al <a href="https://wa.me/{TEL}">{TEL_VIS}</a> o al correo <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <p><a href="#politicas">Políticas de entrega, cambios, retracto y datos personales</a></p>
   <p class="peq">JEM Moda Infantil · Envíos a Bogotá y Soacha · Transferencia o contra entrega</p>
   <noscript><p>Para armar tu pedido en la página activa JavaScript, o escríbenos directamente por WhatsApp.</p></noscript>
 </footer>
@@ -283,6 +317,7 @@ page = f'''<!DOCTYPE html>
     </fieldset>
     <p class="error" id="datosError" role="alert"></p>
     <button type="submit" class="btn-wa">💬 Enviar pedido por WhatsApp</button>
+    <p class="nota">Entrega en 1 a 5 días, según disponibilidad de talla y color. Al enviar tu pedido autorizas el uso de estos datos para gestionarlo (ver Políticas al final de la página).</p>
     <p class="nota" id="notaPago">Los precios publicados son para pago por transferencia. Con contra entrega el valor final varía según el cobro de entrega. El costo de entrega lo asume el cliente según su zona (Bogotá o Soacha); te lo confirmamos por WhatsApp.</p>
   </form>
 </dialog>
@@ -335,8 +370,14 @@ llms = f"""# JEM Moda Infantil
 - Pago por transferencia (precios publicados) o contra entrega (el valor final varía según el cobro de entrega y las políticas de la empresa de envíos).
 - El costo de entrega lo asume el cliente y depende de si está en Bogotá o Soacha; se confirma por WhatsApp.
 
+## Entregas, cambios y retracto
+- Entrega en 1 a 5 días según disponibilidad de talla y color.
+- Cambios por talla o color: dentro de los 5 días hábiles siguientes a la entrega, sujeto a disponibilidad.
+- Retracto: 5 días hábiles desde la entrega (Ley 1480 de 2011, art. 47); reembolso en máximo 30 días calendario.
+
 ## Contacto
 - WhatsApp: +{TEL} ({TEL_VIS})
+- Correo: {EMAIL}
 - Catálogo: {SITE}/
 """
 (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
