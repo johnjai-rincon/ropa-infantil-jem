@@ -2,7 +2,7 @@
    Los datos de cada prenda salen del HTML (atributos data-*), que es la fuente de verdad. */
 (function () {
   "use strict";
-  var TEL = (window.JEM && window.JEM.tel) || "573124965583";
+  var TEL = (window.JEM && window.JEM.tel) || "573138558113";
   var KEY_CART = "jem-carrito-v1", KEY_DATOS = "jem-datos-v1";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };

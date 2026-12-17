@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = (sys.argv[1] if len(sys.argv) > 1 else "https://ropa-infantil-jem.vercel.app").rstrip("/")
 UPDATED = "2026-12-17"
 UPDATED_TXT = "17 de diciembre de 2026"
-TEL = "573124965583"
-TEL_VIS = "312 496 5583"
+TEL = "573138558113"
+TEL_VIS = "313 855 8113"
 DIMS = json.loads((ROOT / "tools" / "dims.json").read_text())
 
 TALLAS_2_8 = ["2", "3", "4", "5", "6", "7", "8"]
