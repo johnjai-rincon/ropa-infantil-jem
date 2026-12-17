@@ -22,6 +22,16 @@
   var porRef = {};
   modelos.forEach(function (m) { porRef[m.ref] = m; });
   var sel = {}; // ref -> {talla, color}
+  var TONO = { "Verde raya": "#9CC5A5", "Azul raya": "#9DBFE6", "Rosado raya": "#F2A9C6", "Durazno": "#F7C9AB", "Lila": "#C3ACE8",
+    "Rosada": "#F4A6C0", "Azul": "#4A67B0", "Mostaza": "#DDA520", "Verde": "#A5C985", "Modelo niño": "#8EC5EE", "Modelo niña": "#F4A6C0" };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animar(el, nombre) {
+    if (!el || reduceMotion) return;
+    var c = "animate__" + nombre;
+    el.classList.remove("animate__animated", c); void el.offsetWidth;
+    el.classList.add("animate__animated", c);
+    el.addEventListener("animationend", function f() { el.classList.remove("animate__animated", c); el.removeEventListener("animationend", f); });
+  }
 
   /* ---------- almacenamiento seguro ---------- */
   function leer(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
@@ -49,11 +59,11 @@
     if (m.colores.length) {
       h += '<fieldset class="fila-g" style="border:0"><legend class="opc-t">Color</legend><div class="fila">';
       m.colores.forEach(function (c) {
-        h += '<label><input type="radio" name="c' + id + '" value="' + c + '"><span>' + c + "</span></label>";
+        h += '<label><input type="radio" name="c' + id + '" value="' + c + '"><span><i class="pt" style="background:' + (TONO[c] || "#ddd") + '"></i>' + c + "</span></label>";
       });
       h += "</div></fieldset>";
     }
-    h += '<button type="button" class="btn-add">Agregar · ' + money(m.precio) + '</button><p class="msg" role="status"></p>';
+    h += '<button type="button" class="btn-add">Agregar · ' + money(m.precio) + '</button><p class="msg" role="status"></p><p class="enpedido"></p>';
     cont.innerHTML = h;
   }
 
@@ -66,6 +76,14 @@
       });
     });
   }
+  function resumen(ref) {
+    var l = carrito.filter(function (i) { return i.ref === ref; }).map(function (i) {
+      return (i.color ? i.color + " · " : "") + "talla " + i.talla + " ×" + i.qty;
+    });
+    $$('.opciones[data-ref="' + ref + '"] .enpedido').forEach(function (p) {
+      p.textContent = l.length ? "En tu pedido: " + l.join("  ·  ") : ""; p.hidden = !l.length;
+    });
+  }
   function mensaje(ref, txt, ok) {
     $$('.opciones[data-ref="' + ref + '"] .msg').forEach(function (p) {
       p.textContent = txt; p.className = "msg" + (ok ? " ok" : "");
@@ -74,15 +92,18 @@
 
   function agregar(ref, cont) {
     var m = porRef[ref], s = sel[ref] || {};
-    if (!s.talla) { mensaje(ref, "Elige una talla.", false); var f = $("input", cont); if (f) f.focus(); return; }
+    if (!s.talla) { mensaje(ref, "Elige una talla.", false); animar($('.msg', cont), "shakeX"); var f = $("input", cont); if (f) f.focus(); return; }
     if (m.colores.length && !s.color) { mensaje(ref, "Elige un color.", false); var c = $('input[name^="c"]', cont); if (c) c.focus(); return; }
     var color = m.colores.length ? s.color : "";
     var it = carrito.filter(function (i) { return i.ref === ref && i.talla === s.talla && i.color === color; })[0];
     if (it) it.qty = Math.min(99, it.qty + 1);
     else carrito.push({ ref: ref, nombre: m.nombre, cat: m.cat, precio: m.precio, unidad: m.unidad, talla: s.talla, color: color, qty: 1 });
+    var antes = barra.hidden;
     persistir();
-    mensaje(ref, "✓ Agregado al pedido", true);
-    setTimeout(function () { mensaje(ref, "", true); }, 2500);
+    mensaje(ref, "✓ Agregado" + (color ? ": " + color : "") + " · talla " + s.talla + ". Puedes elegir otra combinación.", true);
+    sel[ref] = {}; sincronizar(ref);
+    animar($("#barraN"), "heartBeat"); if (antes) animar(barra, "slideInUp");
+    setTimeout(function () { $$('.opciones[data-ref="' + ref + '"] .msg.ok').forEach(function (p) { p.textContent = ""; }); }, 4000);
   }
 
   function enlazarOpciones(cont) {
@@ -109,7 +130,7 @@
     carrito.forEach(function (i) { n += i.qty; t += i.qty * i.precio; });
     return { n: n, t: t };
   }
-  function persistir() { guardar(KEY_CART, carrito); pintarBarra(); if (dlgCarrito.open) pintarCarrito(); }
+  function persistir() { guardar(KEY_CART, carrito); pintarBarra(); if (dlgCarrito.open) pintarCarrito(); modelos.forEach(function (m) { resumen(m.ref); }); }
   function pintarBarra() {
     var x = totales();
     $("#barraN").textContent = x.n; $("#barraTotal").textContent = money(x.t);
@@ -168,8 +189,9 @@
     });
     l.push("", "Total: " + money(x.t), "", "Nombre: " + n, "Barrio: " + b, "Ciudad: " + c, "Pago contra entrega.");
     var url = "https://wa.me/" + TEL + "?text=" + encodeURIComponent(l.join("\n"));
-    var w = window.open(url, "_blank", "noopener");
-    if (!w) location.href = url;
+    var a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    document.body.appendChild(a); a.click(); a.remove();
   });
 
   /* ---------- visor de fotos ---------- */
@@ -229,5 +251,22 @@
     });
   });
 
+  /* ---------- entrada al hacer scroll (Animate.css) ---------- */
+  var anim = $$(".scroll-animate");
+  function revelar(el) { el.classList.add("animate__animated", "animate__fadeInUp"); el.classList.add("visto"); }
+  if (reduceMotion || !("IntersectionObserver" in window)) { anim.forEach(function (el) { el.classList.add("visto"); }); }
+  else {
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, k = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) % 3 : 0;
+        el.style.animationDelay = (k * 80) + "ms"; revelar(el); io2.unobserve(el);
+      });
+    }, { threshold: 0.1 });
+    anim.forEach(function (el) { io2.observe(el); });
+    setTimeout(function () { anim.forEach(function (el) { el.classList.add("visto"); }); }, 5000); // por si el observador no dispara
+  }
+
   pintarBarra();
+  modelos.forEach(function (m) { resumen(m.ref); });
 })();

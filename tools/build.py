@@ -112,10 +112,10 @@ def card(p):
     tw, thh = DIMS[th]
     colores = "|".join(p["colores"])
     return f'''
-        <li class="card" data-ref="{p['ref']}" data-nombre="{esc(p['nombre'])}" data-cat="{esc(c['nombre'])}" data-precio="{c['precio']}" data-tallas="{','.join(c['tallas'])}" data-unidad="{c['unidad']}" data-colores="{esc(colores)}" data-large="fotos/{lg}.webp" data-alt="{esc(p['alt'])}">
-          <button type="button" class="foto" aria-label="Ver foto grande: {esc(p['nombre'])}">
+        <li class="card scroll-animate" data-ref="{p['ref']}" data-nombre="{esc(p['nombre'])}" data-cat="{esc(c['nombre'])}" data-precio="{c['precio']}" data-tallas="{','.join(c['tallas'])}" data-unidad="{c['unidad']}" data-colores="{esc(colores)}" data-large="fotos/{lg}.webp" data-alt="{esc(p['alt'])}">
+          <div class="foto-w"><button type="button" class="foto" aria-label="Ver foto grande: {esc(p['nombre'])}">
             <img src="fotos/{th}.webp" width="{tw}" height="{thh}" alt="{esc(p['alt'])}" loading="lazy" decoding="async">
-          </button>
+          </button><span class="precio-tag" aria-hidden="true">{money(c['precio'])}</span></div>
           <h3>{esc(p['nombre'])}</h3>
           <p class="ref">Ref. {p['ref']} · {money(c['precio'])}</p>
           <div class="opciones"></div>
@@ -194,6 +194,7 @@ page = f'''<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {jsonld}
@@ -221,7 +222,7 @@ page = f'''<!DOCTYPE html>
   <section class="como" aria-labelledby="h-como">
     <h2 id="h-como">Cómo pedir</h2>
     <ol>
-      <li><strong>Elige</strong> prenda, talla y color.</li>
+      <li><strong>Elige</strong> prenda, talla y color. Puedes agregar varias combinaciones.</li>
       <li><strong>Envía</strong> tu pedido por WhatsApp.</li>
       <li><strong>Confirmamos</strong> por el mismo chat.</li>
       <li><strong>Pagas contra entrega</strong> en Bogotá o Soacha.</li>
