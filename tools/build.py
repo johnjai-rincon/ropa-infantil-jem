@@ -178,7 +178,6 @@ faq_html = "".join(f'<div class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for
 ld = [
     {"@type": "OnlineStore", "@id": SITE + "/#tienda", "name": "JEM Moda Infantil", "url": SITE + "/",
      "description": DESC, "telephone": "+" + TEL, "email": EMAIL, "image": SITE + "/fotos/jem-moda-infantil-og.jpg",
-     "currenciesAccepted": "COP", "paymentAccepted": "Transferencia bancaria, Pago contra entrega",
      "areaServed": [{"@type": "City", "name": "Bogotá"}, {"@type": "City", "name": "Soacha"}],
      "contactPoint": {"@type": "ContactPoint", "telephone": "+" + TEL, "email": EMAIL, "contactType": "customer service",
                       "availableLanguage": "es"}},
@@ -194,7 +193,8 @@ for p in products:
                "description": d, "category": c["nombre"],
                "image": f"{SITE}/fotos/{p['base']}-large.webp", "brand": {"@type": "Brand", "name": "JEM"},
                "offers": {"@type": "Offer", "url": f"{SITE}/#{c['id']}", "price": str(c["precio"]),
-                          "priceCurrency": "COP", "seller": {"@id": SITE + "/#tienda"}}})
+                          "priceCurrency": "COP",
+                          "acceptedPaymentMethod": "https://schema.org/ByBankTransferInAdvance", "seller": {"@id": SITE + "/#tienda"}}})
 ld.append({"@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]})
 jsonld = json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False, indent=1)
