@@ -181,6 +181,7 @@ page = f'''<!DOCTYPE html>
 <meta name="description" content="{esc(DESC)}">
 <link rel="canonical" href="{SITE}/">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="ls19gCpXsLmNS6qVP1anqkueHWw1S_1_1nG3I_gWuQU" />
 <meta name="theme-color" content="#F8D7E3">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
