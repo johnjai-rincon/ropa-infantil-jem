@@ -91,19 +91,21 @@ FAQ = [
     ("¿Hacen envíos a Bogotá y Soacha?",
      "Sí. Hacemos envíos a Bogotá y Soacha."),
     ("¿Cómo se paga el pedido?",
-     "El pago es contra entrega: pagas cuando recibes tu pedido."),
+     "Puedes pagar por transferencia o contra entrega. Los precios publicados son los de pago por transferencia. Con pago contra entrega el valor final varía según el cobro de entrega y las políticas de la empresa de envíos; te lo confirmamos por WhatsApp antes de despachar."),
+    ("¿Quién asume el costo de la entrega?",
+     "El cliente asume el costo de la entrega, que depende de si estás en Bogotá o en Soacha. Te lo confirmamos por WhatsApp."),
     ("¿Cómo hago un pedido?",
      "Elige la prenda, la talla y el color si aplica, y pulsa «Agregar». Abre tu pedido, escribe tu nombre, barrio y ciudad, y envía el mensaje por WhatsApp al " + TEL_VIS + ". Te confirmamos por ese mismo chat."),
 ]
 
 INTRO = ("JEM Moda Infantil vende ropa infantil para niñas y niños, desde bebés de 0 meses hasta los 8 años: "
          "chaquetas impermeables, abrigos en pana y dril, camisas, batas y esquimales. Hacemos envíos a Bogotá y "
-         "Soacha, y el pago es contra entrega. Elige tus prendas, escoge la talla y envía tu pedido por WhatsApp.")
+         "Soacha, con pago por transferencia o contra entrega. Elige tus prendas, escoge la talla y envía tu pedido por WhatsApp.")
 assert 40 <= len(INTRO.split()) <= 60, len(INTRO.split())
 
 TITLE = "Ropa infantil en Soacha y Bogotá | JEM Moda Infantil"
 DESC = ("Catálogo de ropa infantil JEM: chaquetas, abrigos, camisas, batas y esquimales de bebé. "
-        "Tallas 0 meses a 8 años. Envíos a Bogotá y Soacha, pago contra entrega.")
+        "Tallas 0 meses a 8 años. Envíos a Bogotá y Soacha, pago por transferencia o contra entrega.")
 
 
 def card(p):
@@ -149,7 +151,7 @@ faq_html = "".join(f'<div class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for
 ld = [
     {"@type": "OnlineStore", "@id": SITE + "/#tienda", "name": "JEM Moda Infantil", "url": SITE + "/",
      "description": DESC, "telephone": "+" + TEL, "image": SITE + "/fotos/jem-moda-infantil-og.jpg",
-     "currenciesAccepted": "COP", "paymentAccepted": "Pago contra entrega",
+     "currenciesAccepted": "COP", "paymentAccepted": "Transferencia bancaria, Pago contra entrega",
      "areaServed": [{"@type": "City", "name": "Bogotá"}, {"@type": "City", "name": "Soacha"}],
      "contactPoint": {"@type": "ContactPoint", "telephone": "+" + TEL, "contactType": "customer service",
                       "availableLanguage": "es"}},
@@ -209,7 +211,7 @@ page = f'''<!DOCTYPE html>
   <p class="intro">{esc(INTRO)}</p>
   <ul class="chips">
     <li>🚚 Envíos a Bogotá y Soacha</li>
-    <li>💵 Pago contra entrega</li>
+    <li>💳 Transferencia o contra entrega</li>
     <li>📏 Tallas 0 meses a 8 años</li>
   </ul>
   <button type="button" class="btn-pdf" id="btnPdf">📄 Descargar catálogo en PDF</button>
@@ -225,7 +227,7 @@ page = f'''<!DOCTYPE html>
       <li><strong>Elige</strong> prenda, talla y color. Puedes agregar varias combinaciones.</li>
       <li><strong>Envía</strong> tu pedido por WhatsApp.</li>
       <li><strong>Confirmamos</strong> por el mismo chat.</li>
-      <li><strong>Pagas contra entrega</strong> en Bogotá o Soacha.</li>
+      <li><strong>Pagas</strong> por transferencia o contra entrega.</li>
     </ol>
   </section>
 {secs}
@@ -239,6 +241,7 @@ page = f'''<!DOCTYPE html>
         <tbody>{rows}</tbody>
       </table>
     </div>
+    <p class="aviso-pago">Precios para pago por transferencia. Con pago contra entrega el valor final varía según el cobro de entrega y las políticas de la empresa de envíos; el costo de entrega lo asume el cliente (Bogotá o Soacha).</p>
     <p class="actualizado">Última actualización: <time datetime="{UPDATED}">{UPDATED_TXT}</time></p>
   </section>
 
@@ -251,7 +254,7 @@ page = f'''<!DOCTYPE html>
 <footer>
   <h2>¿Dudas sobre tu pedido?</h2>
   <p>Escríbenos por WhatsApp al <a href="https://wa.me/{TEL}">{TEL_VIS}</a>.</p>
-  <p class="peq">JEM Moda Infantil · Envíos a Bogotá y Soacha · Pago contra entrega</p>
+  <p class="peq">JEM Moda Infantil · Envíos a Bogotá y Soacha · Transferencia o contra entrega</p>
   <noscript><p>Para armar tu pedido en la página activa JavaScript, o escríbenos directamente por WhatsApp.</p></noscript>
 </footer>
 
@@ -273,9 +276,13 @@ page = f'''<!DOCTYPE html>
     <label>Ciudad
       <select id="fCiudad" name="ciudad" required><option value="">Elige…</option><option>Bogotá</option><option>Soacha</option></select>
     </label>
+    <fieldset class="pago"><legend>Forma de pago</legend>
+      <label><input type="radio" name="pago" value="Transferencia" required> Transferencia</label>
+      <label><input type="radio" name="pago" value="Contra entrega"> Contra entrega</label>
+    </fieldset>
     <p class="error" id="datosError" role="alert"></p>
     <button type="submit" class="btn-wa">💬 Enviar pedido por WhatsApp</button>
-    <p class="nota">Envíos a Bogotá y Soacha · Pago contra entrega</p>
+    <p class="nota" id="notaPago">Los precios publicados son para pago por transferencia. Con contra entrega el valor final varía según el cobro de entrega. El costo de entrega lo asume el cliente según su zona (Bogotá o Soacha); te lo confirmamos por WhatsApp.</p>
   </form>
 </dialog>
 
@@ -324,7 +331,8 @@ llms = f"""# JEM Moda Infantil
 """ + "".join(f"- {c['nombre']}: {money(c['precio'])}. Tallas {c['tallas_txt']} {c['unidad']}.\n" for c in CATS) + f"""
 ## Envíos y pago
 - Envíos a Bogotá y Soacha.
-- Pago contra entrega.
+- Pago por transferencia (precios publicados) o contra entrega (el valor final varía según el cobro de entrega y las políticas de la empresa de envíos).
+- El costo de entrega lo asume el cliente y depende de si está en Bogotá o Soacha; se confirma por WhatsApp.
 
 ## Contacto
 - WhatsApp: +{TEL} ({TEL_VIS})

@@ -174,11 +174,14 @@
     el.addEventListener("change", function () { datos[c] = el.value; guardar(KEY_DATOS, datos); });
   });
 
+  if (datos.Pago) { var pr = $('#datos input[name="pago"][value="' + datos.Pago + '"]'); if (pr) pr.checked = true; }
+  $$('#datos input[name="pago"]').forEach(function (i) { i.addEventListener("change", function () { datos.Pago = i.value; guardar(KEY_DATOS, datos); }); });
   $("#datos").addEventListener("submit", function (e) {
     e.preventDefault();
     var n = $("#fNombre").value.trim(), b = $("#fBarrio").value.trim(), c = $("#fCiudad").value, err = $("#datosError");
-    var falta = !n ? $("#fNombre") : !b ? $("#fBarrio") : !c ? $("#fCiudad") : null;
-    if (falta) { err.textContent = "Completa tu nombre, barrio y ciudad para enviar el pedido."; falta.focus(); return; }
+    var pg = $('#datos input[name="pago"]:checked');
+    var falta = !n ? $("#fNombre") : !b ? $("#fBarrio") : !c ? $("#fCiudad") : !pg ? $('#datos input[name="pago"]') : null;
+    if (falta) { err.textContent = "Completa nombre, barrio, ciudad y forma de pago para enviar el pedido."; falta.focus(); return; }
     err.textContent = "";
     var x = totales();
     var l = ["Hola JEM, quiero hacer este pedido:", ""];
@@ -187,7 +190,9 @@
       l.push("   Talla: " + i.talla + (i.unidad === "meses" ? " meses" : "") + (i.color ? " · Color: " + i.color : ""));
       l.push("   " + i.qty + " x " + money(i.precio) + " = " + money(i.qty * i.precio));
     });
-    l.push("", "Total: " + money(x.t), "", "Nombre: " + n, "Barrio: " + b, "Ciudad: " + c, "Pago contra entrega.");
+    l.push("", "Total prendas: " + money(x.t) + " (precios publicados, pago por transferencia)", "", "Nombre: " + n, "Barrio: " + b, "Ciudad: " + c, "Forma de pago: " + pg.value);
+    if (pg.value === "Contra entrega") l.push("Entiendo que el valor final varía según el cobro de entrega; por favor confírmenme el valor total.");
+    else l.push("Por favor confírmenme el costo de entrega a " + c + " y los datos para la transferencia.");
     var url = "https://wa.me/" + TEL + "?text=" + encodeURIComponent(l.join("\n"));
     var a = document.createElement("a");
     a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
