@@ -41,7 +41,7 @@ CATS = [
          desc="Estilo, abrigo y durabilidad en una sola prenda. Abrigos en pana y dril con diseños bordados.",
          modelos=[
              ("Abrigo crema con capota", [], "Niña con abrigo crema de pana con capota forrada y bordado de mariposas"),
-             ("Abrigo beige con dinosaurio", [], "Niño con abrigo beige con capota y dinosaurio rojo bordado en la espalda"),
+             ("Abrigo con dinosaurio", ["Beige", "Azul"], "Niño con abrigo beige con capota y dinosaurio rojo bordado en la espalda"),
              ("Chaqueta azul de dril bordada", [], "Niña con chaqueta azul de dril con flores bordadas y moño rojo, con bolsas JEM"),
              ("Abrigo azul de pana", [], "Niño con abrigo azul oscuro de pana con capota forrada, botones de madera y bolsillos"),
              ("Abrigo beige a rayas", [], "Abrigo beige a rayas con volantes y flores bordadas"),

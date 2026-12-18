@@ -23,7 +23,7 @@
   modelos.forEach(function (m) { porRef[m.ref] = m; });
   var sel = {}; // ref -> {talla, color}
   var TONO = { "Verde raya": "#9CC5A5", "Azul raya": "#9DBFE6", "Rosado raya": "#F2A9C6", "Durazno": "#F7C9AB", "Lila": "#C3ACE8",
-    "Rosada": "#F4A6C0", "Azul": "#4A67B0", "Mostaza": "#DDA520", "Verde": "#A5C985", "Modelo niño": "#8EC5EE", "Modelo niña": "#F4A6C0" };
+    "Rosada": "#F4A6C0", "Azul": "#4A67B0", "Mostaza": "#DDA520", "Verde": "#A5C985", "Beige": "#E6D5B8", "Modelo niño": "#8EC5EE", "Modelo niña": "#F4A6C0" };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function animar(el, nombre) {
     if (!el || reduceMotion) return;
