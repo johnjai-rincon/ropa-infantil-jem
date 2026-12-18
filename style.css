@@ -258,3 +258,15 @@ footer a{color:var(--acento)}
 .qa,.pol{margin-top:0}
 @media (prefers-reduced-motion:reduce){.acc summary::after{transition:none}}
 @media print{.acc summary::after{display:none}}
+
+/* un solo desplegable por sección (título principal) */
+.acc{border:0}
+.acc:last-child{border:0}
+.acc summary{min-height:56px;padding:4px 2px}
+.acc summary h2{margin:0;font-size:clamp(1.4rem,5vw,1.9rem);font-weight:800}
+.acc[open] summary{color:var(--texto)}
+.acc[open] summary h2{color:var(--acento)}
+.acc-c{padding:4px 2px 8px}
+.qa,.pol{margin-top:14px}
+.qa h3,.pol h3{font-size:1.1rem;font-weight:700}
+.qa p,.pol p{margin-top:4px;max-width:70ch}

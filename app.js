@@ -247,6 +247,15 @@
     $$(".cat").forEach(function (s) { io.observe(s); });
   }
 
+  /* ---------- abrir el desplegable si llegan por un enlace (#politicas, #preguntas) ---------- */
+  function abrirHash() {
+    var el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    var d = el && (el.closest("details") || el.querySelector("details"));
+    if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", abrirHash);
+  abrirHash();
+
   /* ---------- PDF: abrir los desplegables al imprimir ---------- */
   window.addEventListener("beforeprint", function () { $$("details.acc").forEach(function (d) { d.dataset.era = d.open ? "1" : ""; d.open = true; }); });
   window.addEventListener("afterprint", function () { $$("details.acc").forEach(function (d) { d.open = d.dataset.era === "1"; }); });

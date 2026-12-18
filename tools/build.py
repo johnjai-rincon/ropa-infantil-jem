@@ -172,8 +172,8 @@ POLITICAS = [
         "Al hacer un pedido te pedimos tu nombre, barrio y ciudad, que viajan en el mensaje de WhatsApp. Los usamos solo para gestionar tu pedido y la entrega. Tu navegador guarda el carrito y esos datos en tu propio dispositivo para que no tengas que escribirlos de nuevo; no los enviamos a ningún servidor.",
         "Al enviar tu pedido autorizas este uso. Puedes conocer, actualizar, rectificar o pedir la supresión de tus datos escribiendo a " + EMAIL + ". Conforme a la Ley 1581 de 2012."]),
 ]
-pol_html = "".join(f'<details class="acc pol"><summary><h3>{esc(t)}</h3></summary><div class="acc-c">' + "".join(f"<p>{esc(x)}</p>" for x in ps) + "</div></details>" for t, ps in POLITICAS)
-faq_html = "".join(f'<details class="acc qa"><summary><h3>{esc(q)}</h3></summary><div class="acc-c"><p>{esc(a)}</p></div></details>' for q, a in FAQ)
+pol_html = "".join(f'<div class="pol"><h3>{esc(t)}</h3>' + "".join(f"<p>{esc(x)}</p>" for x in ps) + "</div>" for t, ps in POLITICAS)
+faq_html = "".join(f'<div class="qa"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in FAQ)
 
 ld = [
     {"@type": "OnlineStore", "@id": SITE + "/#tienda", "name": "JEM Moda Infantil", "url": SITE + "/",
@@ -275,13 +275,17 @@ page = f'''<!DOCTYPE html>
   </section>
 
   <section class="faq" id="preguntas" aria-labelledby="h-faq">
-    <h2 id="h-faq">Preguntas frecuentes</h2>
-    {faq_html}
+    <details class="acc">
+      <summary><h2 id="h-faq">Preguntas frecuentes</h2></summary>
+      <div class="acc-c">{faq_html}</div>
+    </details>
   </section>
 
   <section class="politicas" id="politicas" aria-labelledby="h-pol">
-    <h2 id="h-pol">Políticas</h2>
-    {pol_html}
+    <details class="acc">
+      <summary><h2 id="h-pol">Políticas</h2></summary>
+      <div class="acc-c">{pol_html}</div>
+    </details>
   </section>
 </main>
 
