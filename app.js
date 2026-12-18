@@ -247,6 +247,10 @@
     $$(".cat").forEach(function (s) { io.observe(s); });
   }
 
+  /* ---------- PDF: abrir los desplegables al imprimir ---------- */
+  window.addEventListener("beforeprint", function () { $$("details.acc").forEach(function (d) { d.dataset.era = d.open ? "1" : ""; d.open = true; }); });
+  window.addEventListener("afterprint", function () { $$("details.acc").forEach(function (d) { d.open = d.dataset.era === "1"; }); });
+
   /* ---------- PDF ---------- */
   $("#btnPdf").addEventListener("click", function () {
     var imgs = $$("img[loading=lazy]"); imgs.forEach(function (i) { i.loading = "eager"; });

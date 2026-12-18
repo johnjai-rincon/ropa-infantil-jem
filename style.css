@@ -243,3 +243,18 @@ footer{background:linear-gradient(var(--rosa),var(--rosa))}
 .pol p{margin-top:4px;max-width:70ch}
 footer a{color:var(--acento)}
 @media print{.politicas{break-inside:avoid}}
+
+/* ===== Desplegables (preguntas y políticas) ===== */
+.acc{border-top:1px solid #eadfe6;margin-top:0}
+.acc:last-child{border-bottom:1px solid #eadfe6}
+.acc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 4px;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary h3{margin:0;font-size:1.05rem;font-weight:700;line-height:1.25}
+.acc summary::after{content:"";flex:none;width:12px;height:12px;border-right:3px solid var(--acento);border-bottom:3px solid var(--acento);transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .2s}
+.acc[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.acc[open] summary{color:var(--acento)}
+.acc-c{padding:0 4px 14px}
+.acc-c p{margin-top:6px;max-width:70ch}
+.qa,.pol{margin-top:0}
+@media (prefers-reduced-motion:reduce){.acc summary::after{transition:none}}
+@media print{.acc summary::after{display:none}}
